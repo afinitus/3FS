@@ -177,7 +177,7 @@ class Processor {
         continue;
       }
 
-      XLOGF(ERR, "Message is invalid", tr->describe());
+      XLOGF(ERR, "Message is invalid, peer: {}", tr->describe());
       tr->invalidate();
       return;
     }

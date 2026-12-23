@@ -67,7 +67,7 @@ Result<ChunkId> File::getChunkId(InodeId id, uint64_t offset, LayoutType layoutT
   }
   auto chunk = offset / currentLayout.chunkSize;
   if (chunk > std::numeric_limits<uint32_t>::max()) {
-    XLOGF(CRITICAL, "File {} ,offset {}, chunk {} > uint32_max", *this);
+    XLOGF(CRITICAL, "File {} ,offset {}, chunk {} > uint32_max", *this, offset, chunk);
     return MAKE_ERROR_F(MetaCode::kFileTooLarge, "offset {} chunk id {} > uint32_max", offset, chunk);
   }
   return ChunkId(id, currentLayout.version, chunk);

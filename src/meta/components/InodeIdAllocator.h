@@ -89,7 +89,7 @@ class InodeIdAllocator : public std::enable_shared_from_this<InodeIdAllocator> {
     }
     if (result->u64() >= InodeId::kNewChunkEngineMask) {
       failed.addSample(1);
-      XLOGF(DFATAL, "InodeId {} is larger than", *result, InodeId(InodeId::kNewChunkEngineMask));
+      XLOGF(DFATAL, "InodeId {} is larger than {}", *result, InodeId(InodeId::kNewChunkEngineMask));
       co_return makeError(MetaCode::kInodeIdAllocFailed, "InodeId too large, shouldn't happen");
     }
     co_return result;
