@@ -73,7 +73,7 @@ CoTryTask<Dispatcher::OutputTable> handleReadFile(IEnv &ienv,
       mode = storage::client::TargetSelectionMode::ManualMode;
       targetIndex = idx.value();
     } else {
-      co_return makeError(StatusCode::kInvalidArg, fmt::format("invalid mode", *m));
+      co_return makeError(StatusCode::kInvalidArg, fmt::format("invalid mode: {}", *m));
     }
   }
 
