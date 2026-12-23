@@ -371,9 +371,11 @@ inline Result<T> tomlNodeToValue(const toml::node &node) {
         try {
           return T(*el);
         } catch (const std::exception &e) {
-          return makeError(
-              StatusCode::kConfigInvalidType,
-              fmt::format("Throws when constructing T ({}), E is {}: ", typeid(T).name(), typeid(E).name(), e.what()));
+          return makeError(StatusCode::kConfigInvalidType,
+                           fmt::format("Throws when constructing T ({}), E is {}: {}",
+                                       typeid(T).name(),
+                                       typeid(E).name(),
+                                       e.what()));
         }
       } else {
         return makeError(StatusCode::kConfigInvalidType,
